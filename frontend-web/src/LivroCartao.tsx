@@ -1,15 +1,28 @@
+import { API_URL } from "./api";
+import type { Livro } from "./tipos";
+
 interface Props {
-  titulo: string;
-  autor: string;
-  paginas: number;
+  livro: Livro;
 }
 
-export default function LivroCartao({ titulo, autor, paginas }: Props) {
+export default function LivroCartao({ livro }: Props) {
+  // Capas enviadas por upload vêm como "/uploads/..."; as de link já vêm completas
+  const capa = livro.capa_url
+    ? livro.capa_url.startsWith("/")
+      ? `${API_URL}${livro.capa_url}`
+      : livro.capa_url
+    : null;
+
   return (
-    <div>
-      <h2>{titulo}</h2>
-      <p>{autor}</p>
-      <p>{paginas} páginas</p>
-    </div>
+    <li className="cartao">
+      {capa ? <img src={capa} alt={`Capa de ${livro.titulo}`} /> : <div className="sem-capa">📖</div>}
+      <div className="info">
+        <p className="titulo">{livro.titulo}</p>
+        <p className="autor">{livro.autor}</p>
+        <span className="detalhes">
+          {livro.total_paginas} páginas{livro.genero_nome && ` · ${livro.genero_nome}`}
+        </span>
+      </div>
+    </li>
   );
 }

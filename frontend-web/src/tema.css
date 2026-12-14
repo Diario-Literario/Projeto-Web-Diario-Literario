@@ -1,0 +1,24 @@
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/700.css";
+@import "@fontsource/nunito/400.css";
+@import "@fontsource/nunito/600.css";
+@import "@fontsource/nunito/700.css";
+
+:root {
+  /* Tipografia */
+  --fonte-titulo: "Cormorant Garamond", Georgia, serif;
+  --fonte-texto: "Nunito", system-ui, sans-serif;
+
+  /* Formas */
+  --raio-botao: 23px;   /* botões em formato de pílula */
+  --raio-campo: 12px;   /* campos e cartões */
+
+  /* Cores (tema biblioteca) */
+  --fundo: #ecd0a6;
+  --superficie: #fffaf0;      /* campos e cartões */
+  --texto: #2b1f14;
+  --destaque: #233126;        /* títulos e botão principal */
+  --texto-no-destaque: #f6dfb4;
+  --borda: #c9a370;
+  --botao-suave: #f4dcb6;     /* botões secundários */
+}
