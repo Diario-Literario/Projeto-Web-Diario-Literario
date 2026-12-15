@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { API_URL } from "./api";
 import type { Livro } from "./tipos";
 
@@ -15,14 +16,16 @@ export default function LivroCartao({ livro }: Props) {
 
   return (
     <li className="cartao">
-      {capa ? <img src={capa} alt={`Capa de ${livro.titulo}`} /> : <div className="sem-capa">📖</div>}
-      <div className="info">
-        <p className="titulo">{livro.titulo}</p>
-        <p className="autor">{livro.autor}</p>
-        <span className="detalhes">
-          {livro.total_paginas} páginas{livro.genero_nome && ` · ${livro.genero_nome}`}
-        </span>
-      </div>
+      <Link to={`/livros/${livro.id}`} className="cartao-link">
+        {capa ? <img src={capa} alt={`Capa de ${livro.titulo}`} /> : <div className="sem-capa">📖</div>}
+        <div className="info">
+          <p className="titulo">{livro.titulo}</p>
+          <p className="autor">{livro.autor}</p>
+          <span className="detalhes">
+            {livro.total_paginas} páginas{livro.genero_nome && ` · ${livro.genero_nome}`}
+          </span>
+        </div>
+      </Link>
     </li>
   );
 }
