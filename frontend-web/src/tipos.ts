@@ -7,3 +7,7 @@ export interface Livro {
   genero_nome?: string;
   capa_url: string | null;
 }
+export interface Genero {
+  id: number;
+  nome: string;
+}
