@@ -102,3 +102,8 @@ a.botao, a.botao-suave { text-decoration: none; display: inline-block; }
   .detalhe { grid-template-columns: 1fr; }
   .detalhe img, .detalhe .sem-capa { height: 300px; }
 }
+
+/* ---------- Envio de capa ---------- */
+.envio-capa { margin-top: 32px; max-width: 360px; display: grid; gap: 12px; }
+.envio-capa label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+.previa { width: 120px; height: 170px; object-fit: cover; border-radius: var(--raio-campo); border: 1px solid var(--borda); }
