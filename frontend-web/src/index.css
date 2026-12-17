@@ -19,6 +19,8 @@ h1, h2, h3 {
 .pagina h1 { font-size: 44px; margin: 0 0 4px; }
 .subtitulo { font-family: var(--fonte-titulo); font-style: italic; font-size: 20px; margin: 0 0 24px; }
 
+.topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+
 .botao {
   background: var(--destaque);
   color: var(--texto-no-destaque);
@@ -107,3 +109,25 @@ a.botao, a.botao-suave { text-decoration: none; display: inline-block; }
 .envio-capa { margin-top: 32px; max-width: 360px; display: grid; gap: 12px; }
 .envio-capa label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
 .previa { width: 120px; height: 170px; object-fit: cover; border-radius: var(--raio-campo); border: 1px solid var(--borda); }
+
+/* ---------- Resenha com estrelas ---------- */
+.resenha {
+  margin-top: 32px;
+  padding: 24px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-campo);
+}
+.resenha textarea { resize: vertical; }
+.estrelas { display: inline-flex; gap: 2px; margin-bottom: 8px; }
+.estrela {
+  background: none;
+  border: none;
+  padding: 0 2px;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--borda);
+  cursor: pointer;
+}
+.estrela.cheia { color: #d9a21b; }
+.estrela:disabled { cursor: default; }
