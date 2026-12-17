@@ -5,6 +5,10 @@ export async function api<T>(caminho: string, opcoes: RequestInit = {}): Promise
   const token = localStorage.getItem("token");
   const headers = new Headers(opcoes.headers);
   if (token) headers.set("Authorization", `Bearer ${token}`);
+  // Se o corpo é texto (JSON), avisa o servidor. FormData (upload de capa) fica de fora.
+  if (typeof opcoes.body === "string" && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
 
   const resposta = await fetch(`${API_URL}${caminho}`, { ...opcoes, headers });
   const dados = await resposta.json().catch(() => null);

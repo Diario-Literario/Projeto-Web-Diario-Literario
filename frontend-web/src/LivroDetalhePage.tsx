@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { API_URL, api } from "./api";
-import type { Livro } from "./tipos";
 import EnviarCapa from "./EnviarCapa";
+import ResenhaLivro from "./ResenhaLivro";
+import type { Livro } from "./tipos";
 
 export default function LivroDetalhePage() {
   const { id } = useParams(); // o número que vem no endereço: /livros/7
@@ -75,6 +76,8 @@ export default function LivroDetalhePage() {
           />
         </div>
       </div>
+
+      <ResenhaLivro livroId={livro.id} totalPaginas={livro.total_paginas} />
     </main>
   );
 }
