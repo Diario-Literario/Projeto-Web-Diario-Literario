@@ -10,15 +10,19 @@ export interface Livro {
 
 export interface Leitura {
   id: number;
-  livro_id: number;
+  livroId: number; // o backend devolve em camelCase
   status: string;
-  paginas_lidas: number;
 }
 
 export interface Resenha {
   id: number;
-  leitura_id: number;
+  leituraId: number;
+  livroId: number;
   avaliacao: number;
   comentario: string | null;
-  livro_id: number;
+}
+
+export interface Genero {
+  id: number;
+  nome: string;
 }

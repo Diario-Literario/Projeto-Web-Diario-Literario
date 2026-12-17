@@ -18,6 +18,10 @@ export default function CatalogoScreen({ navigation }: Props) {
   const [busca, setBusca] = useState("");
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
+  const [versao, setVersao] = useState(0);
+
+  // Quando a tela volta a ficar visível (ex.: depois de cadastrar), recarrega a lista
+  useEffect(() => navigation.addListener("focus", () => setVersao((v) => v + 1)), [navigation]);
 
   useEffect(() => {
     let ativo = true;
@@ -30,7 +34,7 @@ export default function CatalogoScreen({ navigation }: Props) {
     return () => {
       ativo = false;
     };
-  }, [busca]);
+  }, [busca, versao]);
 
   // Tudo que fica acima da lista (faixa verde + busca) rola junto com os livros
   const topo = (
@@ -46,6 +50,9 @@ export default function CatalogoScreen({ navigation }: Props) {
           value={busca}
           onChangeText={setBusca}
         />
+        <Pressable style={estilos.botaoNovo} onPress={() => navigation.navigate("NovoLivro")}>
+          <Text style={estilos.botaoNovoTexto}>+ Cadastrar livro</Text>
+        </Pressable>
       </View>
       {carregando && <ActivityIndicator style={{ marginVertical: 16 }} color={cores.destaque} />}
       {erro !== "" && <Text style={estilos.erro}>{erro}</Text>}
@@ -105,6 +112,10 @@ const estilos = StyleSheet.create({
     backgroundColor: cores.superficie, borderRadius: 24, paddingHorizontal: 18, paddingVertical: 12,
     fontFamily: fontes.texto, fontSize: 15, color: cores.texto,
   },
+  botaoNovo: {
+    backgroundColor: cores.textoNoDestaque, borderRadius: 24, paddingVertical: 11, alignItems: "center", marginTop: 12,
+  },
+  botaoNovoTexto: { color: cores.destaque, fontFamily: fontes.textoForte, fontSize: 15 },
   erro: { color: cores.erro, fontFamily: fontes.textoMedio, marginHorizontal: 16, marginBottom: 8 },
   vazio: { fontFamily: fontes.texto, color: cores.texto, textAlign: "center", marginTop: 24 },
   cartao: {

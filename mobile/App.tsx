@@ -17,6 +17,7 @@ import {
 } from "@expo-google-fonts/nunito";
 import CatalogoScreen from "./src/CatalogoScreen";
 import DetalheScreen from "./src/DetalheScreen";
+import LivroFormScreen from "./src/LivroFormScreen";
 import LoginScreen from "./src/LoginScreen";
 import { cores, fontes } from "./src/tema";
 
@@ -24,6 +25,7 @@ import { cores, fontes } from "./src/tema";
 export type RootStackParamList = {
   Catalogo: undefined;
   Detalhe: { id: number };
+  NovoLivro: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -80,6 +82,7 @@ export default function App() {
           }}
         />
         <Stack.Screen name="Detalhe" component={DetalheScreen} options={{ title: "Livro" }} />
+        <Stack.Screen name="NovoLivro" component={LivroFormScreen} options={{ title: "Novo livro" }} />
       </Stack.Navigator>
     </NavigationContainer>
   );

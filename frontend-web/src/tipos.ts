@@ -17,16 +17,15 @@ export interface Genero {
 // Uma leitura = o livro dentro da estante do usuário
 export interface Leitura {
   id: number;
-  livro_id: number;
+  livroId: number; // o backend devolve em camelCase
   status: string;
-  paginas_lidas: number;
 }
 
 // Resenha como o backend devolve em GET /api/resenhas
 export interface Resenha {
   id: number;
-  leitura_id: number;
+  leituraId: number;
+  livroId: number;
   avaliacao: number;
   comentario: string | null;
-  livro_id: number;
 }
