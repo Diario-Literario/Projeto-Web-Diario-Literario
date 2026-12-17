@@ -36,12 +36,12 @@ export default function ResenhaLivro({ livroId, totalPaginas, aoFocarCampo }: Pr
     (async () => {
       try {
         const leituras = await api<Leitura[]>("/api/leituras");
-        const minha = leituras.find((l) => l.livro_id === livroId) ?? null;
+        const minha = leituras.find((l) => l.livroId === livroId) ?? null;
         if (!ativo) return;
         setLeitura(minha);
         if (minha) {
           const resenhas = await api<Resenha[]>("/api/resenhas");
-          const existente = resenhas.find((r) => r.leitura_id === minha.id) ?? null;
+          const existente = resenhas.find((r) => r.leituraId === minha.id) ?? null;
           if (!ativo) return;
           setResenha(existente);
           if (existente) {
@@ -67,7 +67,7 @@ export default function ResenhaLivro({ livroId, totalPaginas, aoFocarCampo }: Pr
         method: "POST",
         body: JSON.stringify({ livroId }),
       });
-      setLeitura(r.leitura);
+      setLeitura({ id: r.leitura.id, livroId, status: r.leitura.status });
     } catch (e) {
       setErro((e as Error).message);
     }
@@ -81,7 +81,7 @@ export default function ResenhaLivro({ livroId, totalPaginas, aoFocarCampo }: Pr
         method: "PATCH",
         body: JSON.stringify({ paginasLidas: totalPaginas }),
       });
-      setLeitura({ ...leitura, status: "LIDO", paginas_lidas: totalPaginas });
+      setLeitura({ ...leitura, status: "LIDO" });
     } catch (e) {
       setErro((e as Error).message);
     }
@@ -106,7 +106,7 @@ export default function ResenhaLivro({ livroId, totalPaginas, aoFocarCampo }: Pr
           body: JSON.stringify({ leituraId: leitura.id, avaliacao: nota, comentario }),
         });
         const todas = await api<Resenha[]>("/api/resenhas");
-        setResenha(todas.find((r) => r.leitura_id === leitura.id) ?? null);
+        setResenha(todas.find((r) => r.leituraId === leitura.id) ?? null);
         setAviso("Resenha salva!");
       }
     } catch (e) {
