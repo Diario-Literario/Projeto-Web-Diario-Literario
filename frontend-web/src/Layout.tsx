@@ -1,0 +1,32 @@
+import { NavLink, Outlet } from "react-router-dom";
+
+// Moldura do site: barra lateral verde + a tela da vez (<Outlet />)
+export default function Layout() {
+  function sair() {
+    localStorage.removeItem("token");
+    window.location.href = "/";
+  }
+
+  return (
+    <div className="moldura">
+      <aside className="lateral">
+        <div className="marca">
+          <span className="marca-icone">📖</span>
+          <span>Diário<br />Literário</span>
+        </div>
+
+        <nav className="menu">
+          <NavLink to="/" end>Catálogo</NavLink>
+          <NavLink to="/livros/novo">Cadastrar livro</NavLink>
+          {/* Ellen e Mallu: adicionem aqui os links de vocês (Perfil, Estante, Metas...) */}
+        </nav>
+
+        <button className="sair" onClick={sair}>Sair</button>
+      </aside>
+
+      <div className="conteudo">
+        <Outlet />
+      </div>
+    </div>
+  );
+}
