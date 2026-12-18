@@ -25,7 +25,7 @@ export default function LivroDetalhePage() {
     if (!window.confirm("Tem certeza que deseja excluir este livro?")) return;
     try {
       await api(`/api/livros/${id}`, { method: "DELETE" });
-      navigate("/", { state: { aviso: "Livro excluído com sucesso!" } });
+      navigate("/livros", { state: { aviso: "Livro excluído com sucesso!" } });
     } catch (e) {
       setErro((e as Error).message);
     }
@@ -37,7 +37,7 @@ export default function LivroDetalhePage() {
     return (
       <main className="pagina">
         <p className="erro">{erro || "Livro não encontrado."}</p>
-        <Link to="/" className="botao-suave">Voltar ao catálogo</Link>
+        <Link to="/livros" className="botao-suave">Voltar ao catálogo</Link>
       </main>
     );
   }
@@ -50,7 +50,7 @@ export default function LivroDetalhePage() {
 
   return (
     <main className="pagina">
-      <Link to="/" className="botao-suave">← Voltar</Link>
+      <Link to="/livros" className="botao-suave">← Voltar</Link>
 
       {aviso && <p className="aviso" style={{ marginTop: 16 }}>{aviso}</p>}
 

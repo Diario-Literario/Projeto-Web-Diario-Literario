@@ -16,9 +16,9 @@ export default function Layout() {
         </div>
 
         <nav className="menu">
-          <NavLink to="/" end>Catálogo</NavLink>
+          <NavLink to="/" end>Início</NavLink>
+          <NavLink to="/livros" end>Catálogo</NavLink>
           <NavLink to="/livros/novo">Cadastrar livro</NavLink>
-          <NavLink to="/home">Início</NavLink>
           <NavLink to="/estante">Minha estante</NavLink>
           <NavLink to="/metas">Metas anuais</NavLink>
           <NavLink to="/perfil">Perfil</NavLink>

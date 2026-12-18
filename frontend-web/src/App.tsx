@@ -24,8 +24,8 @@ export default function App() {
         <Route element={<RotaProtegida />}>
           {/* Tudo que está dentro de Layout ganha a barra lateral */}
           <Route element={<Layout />}>
-            <Route path="/" element={<LivrosPage />} />
-            <Route path="/home" element={<HomePage />} />
+            <Route path="/livros" element={<LivrosPage />} />
+            <Route path="/" element={<HomePage />} />
             <Route path="/estante" element={<EstantePage />} />
             <Route path="/metas" element={<MetasPage />} />
             <Route path="/livros/novo" element={<LivroFormPage />} />

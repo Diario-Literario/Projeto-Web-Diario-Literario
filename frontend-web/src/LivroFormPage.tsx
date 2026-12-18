@@ -76,7 +76,7 @@ export default function LivroFormPage() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ ...dados, capaUrl: capaUrl.trim() === "" ? null : capaUrl.trim() }),
         });
-        navigate("/", { state: { aviso: "Livro cadastrado com sucesso!" } });
+        navigate("/livros", { state: { aviso: "Livro cadastrado com sucesso!" } });
       }
     } catch (e) {
       setErro((e as Error).message);
