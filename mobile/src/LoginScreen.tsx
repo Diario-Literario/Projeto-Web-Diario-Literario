@@ -1,10 +1,13 @@
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, Text, TextInput, View, ScrollView } from "react-native";
+import FundoImagem from "./CabecalhoImagem";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { api } from "./api";
 import { cores, fontes } from "./tema";
 
-export default function LoginScreen({ aoLogar }: { aoLogar: () => void }) {
+export default function LoginScreen({
+  aoLogar, aoCadastrar, aviso,
+}: { aoLogar: () => void; aoCadastrar: () => void; aviso?: string }) {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
@@ -29,7 +32,12 @@ export default function LoginScreen({ aoLogar }: { aoLogar: () => void }) {
   }
 
   return (
-    <View style={estilos.tela}>
+    <FundoImagem>
+    <ScrollView
+      contentContainerStyle={{ flexGrow: 1, justifyContent: "center" }}
+      keyboardShouldPersistTaps="handled"
+    >
+      <View style={estilos.tela}>
       <Text style={estilos.titulo}>Diário Literário</Text>
       <Text style={estilos.subtitulo}>Cada página abre um novo mundo</Text>
 
@@ -52,25 +60,35 @@ export default function LoginScreen({ aoLogar }: { aoLogar: () => void }) {
         onChangeText={setSenha}
       />
 
+      {aviso ? <Text style={estilos.aviso}>{aviso}</Text> : null}
+
       {erro !== "" && <Text style={estilos.erro}>{erro}</Text>}
 
       <Pressable style={estilos.botao} onPress={entrar} disabled={enviando}>
         <Text style={estilos.botaoTexto}>{enviando ? "Entrando..." : "Entrar na biblioteca"}</Text>
       </Pressable>
-    </View>
+
+      <Pressable onPress={aoCadastrar} style={{ alignItems: "center", marginTop: 20 }}>
+        <Text style={estilos.link}>Criar conta</Text>
+      </Pressable>
+      </View>
+    </ScrollView>
+    </FundoImagem>
   );
 }
 
 const estilos = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo, padding: 28, justifyContent: "center" },
-  titulo: { fontFamily: fontes.titulo, fontSize: 48, lineHeight: 50, color: cores.destaque },
-  subtitulo: { fontFamily: fontes.tituloLeve, fontSize: 21, marginBottom: 32, color: cores.texto },
-  rotulo: { fontFamily: fontes.textoForte, marginBottom: 6, color: cores.texto },
+  tela: { padding: 28 },
+  titulo: { fontFamily: fontes.titulo, fontSize: 48, lineHeight: 50, color: cores.textoNoDestaque },
+  subtitulo: { fontFamily: fontes.tituloLeve, fontSize: 21, marginBottom: 32, color: cores.textoNoDestaque },
+  rotulo: { fontFamily: fontes.textoForte, marginBottom: 6, color: cores.textoNoDestaque },
   campo: {
     backgroundColor: cores.superficie, borderColor: cores.borda, borderWidth: 1, fontFamily: fontes.texto,
     borderRadius: 14, paddingHorizontal: 16, paddingVertical: 13, marginBottom: 18, fontSize: 15,
   },
-  erro: { fontFamily: fontes.textoMedio, color: cores.erro, marginBottom: 12 },
-  botao: { backgroundColor: cores.destaque, borderRadius: 26, paddingVertical: 15, alignItems: "center", marginTop: 4 },
-  botaoTexto: { color: cores.textoNoDestaque, fontFamily: fontes.textoForte, fontSize: 16 },
+  erro: { fontFamily: fontes.textoMedio, color: "#ffb4a9", marginBottom: 12 },
+  botao: { backgroundColor: cores.botaoSuave, borderRadius: 26, paddingVertical: 15, alignItems: "center", marginTop: 4 },
+  botaoTexto: { color: cores.destaque, fontFamily: fontes.textoForte, fontSize: 16 },
+    aviso: { fontFamily: fontes.textoForte, color: cores.destaque, backgroundColor: cores.botaoSuave, borderRadius: 12, padding: 12, marginBottom: 14 },
+  link: { fontFamily: fontes.textoForte, color: cores.textoNoDestaque, textDecorationLine: "underline" },
 });
