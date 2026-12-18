@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, Text } from "react-native";
+import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -15,17 +15,23 @@ import {
   Nunito_700Bold,
   useFonts as useNunito,
 } from "@expo-google-fonts/nunito";
+import { definirAoExpirar } from "./src/api";
+import CadastroScreen from "./src/CadastroScreen";
 import CatalogoScreen from "./src/CatalogoScreen";
 import DetalheScreen from "./src/DetalheScreen";
+import GenerosScreen from "./src/GenerosScreen";
 import LivroFormScreen from "./src/LivroFormScreen";
 import LoginScreen from "./src/LoginScreen";
+import PerfilScreen from "./src/PerfilScreen";
 import { cores, fontes } from "./src/tema";
 
-// Lista de telas e o que cada uma recebe. Ellen e Mallu: adicionem as de vocês aqui.
+// Lista de telas e o que cada uma recebe. 
 export type RootStackParamList = {
   Catalogo: undefined;
   Detalhe: { id: number };
   NovoLivro: undefined;
+  Perfil: undefined;
+  Generos: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -33,6 +39,9 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 export default function App() {
   // null = ainda verificando se existe token guardado no celular
   const [logado, setLogado] = useState<boolean | null>(null);
+  // Antes do login: mostra a tela de login ou a de cadastro
+  const [telaAuth, setTelaAuth] = useState<"login" | "cadastro">("login");
+  const [aviso, setAviso] = useState("");
 
   // Carrega as fontes do site (Cormorant Garamond e Nunito)
   const [fonteTitulo] = useCormorant({ CormorantGaramond_700Bold, CormorantGaramond_600SemiBold_Italic });
@@ -42,8 +51,20 @@ export default function App() {
     AsyncStorage.getItem("token").then((t) => setLogado(!!t));
   }, []);
 
+  // Se o servidor recusar o token (expirado), volta pro login
+  useEffect(() => {
+    definirAoExpirar(() => {
+      setTelaAuth("login");
+      setAviso("Sua sessão expirou. Entre novamente.");
+      setLogado(false);
+    });
+    return () => definirAoExpirar(null);
+  }, []);
+
   async function sair() {
     await AsyncStorage.removeItem("token");
+    setAviso("");
+    setTelaAuth("login");
     setLogado(false);
   }
 
@@ -53,10 +74,23 @@ export default function App() {
     return (
       <>
         <StatusBar style="dark" />
-        <LoginScreen aoLogar={() => setLogado(true)} />
+        {telaAuth === "login" ? (
+          <LoginScreen
+            aviso={aviso}
+            aoLogar={() => { setAviso(""); setLogado(true); }}
+            aoCadastrar={() => { setAviso(""); setTelaAuth("cadastro"); }}
+          />
+        ) : (
+          <CadastroScreen
+            aoCriar={() => { setAviso("Conta criada! Entre com seu e-mail e senha."); setTelaAuth("login"); }}
+            aoVoltar={() => setTelaAuth("login")}
+          />
+        )}
       </>
     );
   }
+
+  const estiloLink = { color: cores.textoNoDestaque, fontFamily: fontes.textoForte, fontSize: 14 };
 
   return (
     <NavigationContainer>
@@ -72,17 +106,27 @@ export default function App() {
         <Stack.Screen
           name="Catalogo"
           component={CatalogoScreen}
-          options={{
+          options={({ navigation }) => ({
             title: "Diário Literário",
             headerRight: () => (
-              <Pressable onPress={sair}>
-                <Text style={{ color: cores.textoNoDestaque, fontFamily: fontes.textoForte }}>Sair</Text>
-              </Pressable>
+              <View style={{ flexDirection: "row", gap: 14 }}>
+                <Pressable onPress={() => navigation.navigate("Generos")}>
+                  <Text style={estiloLink}>Gêneros</Text>
+                </Pressable>
+                <Pressable onPress={() => navigation.navigate("Perfil")}>
+                  <Text style={estiloLink}>Perfil</Text>
+                </Pressable>
+                <Pressable onPress={sair}>
+                  <Text style={estiloLink}>Sair</Text>
+                </Pressable>
+              </View>
             ),
-          }}
+          })}
         />
         <Stack.Screen name="Detalhe" component={DetalheScreen} options={{ title: "Livro" }} />
         <Stack.Screen name="NovoLivro" component={LivroFormScreen} options={{ title: "Novo livro" }} />
+        <Stack.Screen name="Perfil" component={PerfilScreen} options={{ title: "Meu perfil" }} />
+        <Stack.Screen name="Generos" component={GenerosScreen} options={{ title: "Gêneros" }} />
       </Stack.Navigator>
     </NavigationContainer>
   );

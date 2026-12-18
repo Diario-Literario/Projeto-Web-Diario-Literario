@@ -1,0 +1,80 @@
+import { useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, TextInput } from "react-native";
+import { api } from "./api";
+import { cores, fontes } from "./tema";
+
+export default function CadastroScreen({ aoCriar, aoVoltar }: { aoCriar: () => void; aoVoltar: () => void }) {
+  const [nome, setNome] = useState("");
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+  const [confirmar, setConfirmar] = useState("");
+  const [erro, setErro] = useState("");
+  const [enviando, setEnviando] = useState(false);
+
+  async function cadastrar() {
+    setErro("");
+    if (!nome.trim() || !email.trim() || !senha) return setErro("Preencha todos os campos.");
+    if (senha.length < 6) return setErro("A senha deve ter pelo menos 6 caracteres.");
+    if (senha !== confirmar) return setErro("As senhas não são iguais.");
+    setEnviando(true);
+    try {
+      await api("/api/users", {
+        method: "POST",
+        body: JSON.stringify({ name: nome.trim(), email: email.trim(), password: senha }),
+      });
+      aoCriar();
+    } catch (e) {
+      setErro((e as Error).message);
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  return (
+    <ScrollView
+      style={{ backgroundColor: cores.fundo }}
+      contentContainerStyle={estilos.tela}
+      keyboardShouldPersistTaps="handled"
+    >
+      <Text style={estilos.titulo}>Criar conta</Text>
+      <Text style={estilos.subtitulo}>Comece o seu diário de leituras</Text>
+
+      <Text style={estilos.rotulo}>Nome</Text>
+      <TextInput style={estilos.campo} value={nome} onChangeText={setNome} />
+
+      <Text style={estilos.rotulo}>E-mail</Text>
+      <TextInput style={estilos.campo} autoCapitalize="none" keyboardType="email-address"
+        value={email} onChangeText={setEmail} />
+
+      <Text style={estilos.rotulo}>Senha (mínimo de 6 caracteres)</Text>
+      <TextInput style={estilos.campo} secureTextEntry value={senha} onChangeText={setSenha} />
+
+      <Text style={estilos.rotulo}>Confirmar senha</Text>
+      <TextInput style={estilos.campo} secureTextEntry value={confirmar} onChangeText={setConfirmar} />
+
+      {erro !== "" && <Text style={estilos.erro}>{erro}</Text>}
+
+      <Pressable style={estilos.botao} onPress={cadastrar} disabled={enviando}>
+        <Text style={estilos.botaoTexto}>{enviando ? "Criando..." : "Criar conta"}</Text>
+      </Pressable>
+      <Pressable onPress={aoVoltar} style={{ alignItems: "center", marginTop: 20 }}>
+        <Text style={estilos.link}>Já tenho conta</Text>
+      </Pressable>
+    </ScrollView>
+  );
+}
+
+const estilos = StyleSheet.create({
+  tela: { flexGrow: 1, padding: 28, justifyContent: "center" },
+  titulo: { fontFamily: fontes.titulo, fontSize: 44, lineHeight: 48, color: cores.destaque },
+  subtitulo: { fontFamily: fontes.tituloLeve, fontSize: 21, marginBottom: 28, color: cores.texto },
+  rotulo: { fontFamily: fontes.textoForte, marginBottom: 6, color: cores.texto },
+  campo: {
+    backgroundColor: cores.superficie, borderColor: cores.borda, borderWidth: 1, fontFamily: fontes.texto,
+    borderRadius: 14, paddingHorizontal: 16, paddingVertical: 13, marginBottom: 16, fontSize: 15,
+  },
+  erro: { fontFamily: fontes.textoMedio, color: cores.erro, marginBottom: 12 },
+  botao: { backgroundColor: cores.destaque, borderRadius: 26, paddingVertical: 15, alignItems: "center", marginTop: 4 },
+  botaoTexto: { color: cores.textoNoDestaque, fontFamily: fontes.textoForte, fontSize: 16 },
+  link: { fontFamily: fontes.textoForte, color: cores.destaque, textDecorationLine: "underline" },
+});

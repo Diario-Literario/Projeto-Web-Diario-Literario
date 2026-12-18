@@ -1,5 +1,11 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
+// O App.tsx registra aqui o que fazer quando a sessão expira
+let aoSessaoExpirar: (() => void) | null = null;
+export function definirAoExpirar(fn: (() => void) | null) {
+  aoSessaoExpirar = fn;
+}
+
 export const API_URL = "http://192.168.3.6:3000";
 
 export async function api<T>(caminho: string, opcoes: RequestInit = {}): Promise<T> {
@@ -23,8 +29,14 @@ export async function api<T>(caminho: string, opcoes: RequestInit = {}): Promise
   }
   const dados = await resposta.json().catch(() => null);
 
-  if (!resposta.ok) {
-    throw new Error(dados?.error?.message ?? "Erro ao falar com o servidor.");
-  }
-  return dados as T;
+    if (!resposta.ok) {
+      // Token expirado ou inválido: apaga e volta pro login
+      if (resposta.status === 401 && token) {
+        await AsyncStorage.removeItem("token");
+        aoSessaoExpirar?.();
+        throw new Error("Sua sessão expirou. Entre novamente.");
+      }
+      throw new Error(dados?.error?.message ?? "Erro ao falar com o servidor.");
+    }
+    return dados as T;
 }

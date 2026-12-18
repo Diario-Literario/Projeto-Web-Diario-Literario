@@ -4,7 +4,9 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { api } from "./api";
 import { cores, fontes } from "./tema";
 
-export default function LoginScreen({ aoLogar }: { aoLogar: () => void }) {
+export default function LoginScreen({
+  aoLogar, aoCadastrar, aviso,
+}: { aoLogar: () => void; aoCadastrar: () => void; aviso?: string }) {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
@@ -52,10 +54,16 @@ export default function LoginScreen({ aoLogar }: { aoLogar: () => void }) {
         onChangeText={setSenha}
       />
 
+      {aviso ? <Text style={estilos.aviso}>{aviso}</Text> : null}
+
       {erro !== "" && <Text style={estilos.erro}>{erro}</Text>}
 
       <Pressable style={estilos.botao} onPress={entrar} disabled={enviando}>
         <Text style={estilos.botaoTexto}>{enviando ? "Entrando..." : "Entrar na biblioteca"}</Text>
+      </Pressable>
+
+      <Pressable onPress={aoCadastrar} style={{ alignItems: "center", marginTop: 20 }}>
+        <Text style={estilos.link}>Criar conta</Text>
       </Pressable>
     </View>
   );
@@ -73,4 +81,6 @@ const estilos = StyleSheet.create({
   erro: { fontFamily: fontes.textoMedio, color: cores.erro, marginBottom: 12 },
   botao: { backgroundColor: cores.destaque, borderRadius: 26, paddingVertical: 15, alignItems: "center", marginTop: 4 },
   botaoTexto: { color: cores.textoNoDestaque, fontFamily: fontes.textoForte, fontSize: 16 },
+    aviso: { fontFamily: fontes.textoForte, color: cores.destaque, backgroundColor: cores.botaoSuave, borderRadius: 12, padding: 12, marginBottom: 14 },
+  link: { fontFamily: fontes.textoForte, color: cores.destaque, textDecorationLine: "underline" },
 });
