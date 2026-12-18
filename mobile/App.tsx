@@ -81,7 +81,7 @@ export default function App() {
   if (!logado) {
     return (
       <>
-        <StatusBar style="dark" />
+        <StatusBar style="light" />
         {telaAuth === "login" ? (
           <LoginScreen
             aviso={aviso}

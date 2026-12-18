@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, TextInput } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import FundoImagem from "./CabecalhoImagem";
 import { api } from "./api";
 import { cores, fontes } from "./tema";
 
@@ -31,11 +32,12 @@ export default function CadastroScreen({ aoCriar, aoVoltar }: { aoCriar: () => v
   }
 
   return (
+    <FundoImagem>
     <ScrollView
-      style={{ backgroundColor: cores.fundo }}
-      contentContainerStyle={estilos.tela}
+      contentContainerStyle={{ flexGrow: 1, justifyContent: "center" }}
       keyboardShouldPersistTaps="handled"
     >
+      <View style={estilos.tela}>
       <Text style={estilos.titulo}>Criar conta</Text>
       <Text style={estilos.subtitulo}>Comece o seu diário de leituras</Text>
 
@@ -60,21 +62,23 @@ export default function CadastroScreen({ aoCriar, aoVoltar }: { aoCriar: () => v
       <Pressable onPress={aoVoltar} style={{ alignItems: "center", marginTop: 20 }}>
         <Text style={estilos.link}>Já tenho conta</Text>
       </Pressable>
+      </View>
     </ScrollView>
+    </FundoImagem>
   );
 }
 
 const estilos = StyleSheet.create({
-  tela: { flexGrow: 1, padding: 28, justifyContent: "center" },
-  titulo: { fontFamily: fontes.titulo, fontSize: 44, lineHeight: 48, color: cores.destaque },
-  subtitulo: { fontFamily: fontes.tituloLeve, fontSize: 21, marginBottom: 28, color: cores.texto },
-  rotulo: { fontFamily: fontes.textoForte, marginBottom: 6, color: cores.texto },
+  tela: { padding: 28 },
+  titulo: { fontFamily: fontes.titulo, fontSize: 44, lineHeight: 48, color: cores.textoNoDestaque },
+  subtitulo: { fontFamily: fontes.tituloLeve, fontSize: 21, marginBottom: 28, color: cores.textoNoDestaque },
+  rotulo: { fontFamily: fontes.textoForte, marginBottom: 6, color: cores.textoNoDestaque },
   campo: {
     backgroundColor: cores.superficie, borderColor: cores.borda, borderWidth: 1, fontFamily: fontes.texto,
     borderRadius: 14, paddingHorizontal: 16, paddingVertical: 13, marginBottom: 16, fontSize: 15,
   },
-  erro: { fontFamily: fontes.textoMedio, color: cores.erro, marginBottom: 12 },
-  botao: { backgroundColor: cores.destaque, borderRadius: 26, paddingVertical: 15, alignItems: "center", marginTop: 4 },
-  botaoTexto: { color: cores.textoNoDestaque, fontFamily: fontes.textoForte, fontSize: 16 },
-  link: { fontFamily: fontes.textoForte, color: cores.destaque, textDecorationLine: "underline" },
+  erro: { fontFamily: fontes.textoMedio, color: "#ffb4a9", marginBottom: 12 },
+  botao: { backgroundColor: cores.botaoSuave, borderRadius: 26, paddingVertical: 15, alignItems: "center", marginTop: 4 },
+  botaoTexto: { color: cores.destaque, fontFamily: fontes.textoForte, fontSize: 16 },
+  link: { fontFamily: fontes.textoForte, color: cores.textoNoDestaque, textDecorationLine: "underline" },
 });
