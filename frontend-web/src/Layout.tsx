@@ -4,7 +4,7 @@ import { NavLink, Outlet } from "react-router-dom";
 export default function Layout() {
   function sair() {
     localStorage.removeItem("token");
-    window.location.href = "/";
+    window.location.href = "/login";
   }
 
   return (
@@ -16,12 +16,13 @@ export default function Layout() {
         </div>
 
         <nav className="menu">
-          <NavLink to="/" end>Catálogo</NavLink>
+          <NavLink to="/" end>Início</NavLink>
+          <NavLink to="/livros" end>Catálogo</NavLink>
           <NavLink to="/livros/novo">Cadastrar livro</NavLink>
-          <NavLink to="/home">Início</NavLink>
           <NavLink to="/estante">Minha estante</NavLink>
           <NavLink to="/metas">Metas anuais</NavLink>
-          {/* Ellen e Mallu: adicionem aqui os links de vocês (Perfil, Estante, Metas...) */}
+          <NavLink to="/perfil">Perfil</NavLink>
+          <NavLink to="/generos">Gêneros</NavLink>
         </nav>
 
         <button className="sair" onClick={sair}>Sair</button>

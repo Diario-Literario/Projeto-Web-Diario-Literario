@@ -1,0 +1,5 @@
+.generos-form { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.generos-form .campo { flex: 1; min-width: 200px; }
+.generos-lista { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
+.generos-item { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.generos-item h2 { margin: 0; }

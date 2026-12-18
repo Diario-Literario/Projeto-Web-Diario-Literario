@@ -111,7 +111,7 @@ export default function HomePage() {
           <p className="subtitulo">Seu panorama de estante, progresso e metas</p>
           <div className="hero-busca">
             <Link to="/estante" className="botao">Abrir minha estante</Link>
-            <Link to="/" className="botao-suave">Explorar catálogo</Link>
+            <Link to="/livros" className="botao-suave">Explorar catálogo</Link>
           </div>
         </div>
       </header>
