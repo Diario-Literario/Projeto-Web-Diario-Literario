@@ -38,6 +38,7 @@
   background: var(--botao-suave); border-radius: var(--raio-campo);
   padding: 10px 14px; margin: 0 0 16px; color: var(--destaque); font-weight: 600;
 }
+.auth-dica { color: var(--texto); opacity: 0.7; margin: -10px 0 16px; font-size: 0.8rem; }
 .campo-senha { position: relative; display: flex; flex-direction: column; }
 .campo-senha input { padding-right: 90px; }
 .ver-senha {

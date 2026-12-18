@@ -17,6 +17,7 @@ export default function CadastroPage() {
     evento.preventDefault();
     setErro("");
     if (!nome || !email || !senha) return setErro("Preencha todos os campos.");
+    if (senha.length < 6) return setErro("A senha deve ter pelo menos 6 caracteres.");
     if (senha !== confirmar) return setErro("As senhas não são iguais.");
     setEnviando(true);
     try {
@@ -54,6 +55,7 @@ export default function CadastroPage() {
               {verSenha ? "Ocultar" : "Mostrar"}
             </button>
           </div>
+          <small className="auth-dica">Mínimo de 6 caracteres</small>
 
           <label htmlFor="confirmar">Confirmar senha</label>
           <input id="confirmar" type={verSenha ? "text" : "password"}
