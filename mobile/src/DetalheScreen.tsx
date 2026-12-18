@@ -34,38 +34,49 @@ export default function DetalheScreen({ route }: Props) {
       <ScrollView
         ref={rolagem}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ padding: 20, paddingBottom: 120 }}
+        contentContainerStyle={{ paddingBottom: 120 }}
       >
-        {capa ? (
-          <Image source={{ uri: capa }} style={estilos.capa} />
-        ) : (
-          <View style={[estilos.capa, { alignItems: "center", justifyContent: "center" }]}>
-            <Text style={{ fontSize: 56 }}>📖</Text>
-          </View>
-        )}
-
-        <Text style={estilos.titulo}>{livro.titulo}</Text>
-        <Text style={estilos.autor}>{livro.autor}</Text>
-
-        <View style={estilos.etiquetas}>
-          <Text style={estilos.etiqueta}>{livro.total_paginas} páginas</Text>
-          <Text style={estilos.etiqueta}>{livro.genero_nome ?? "Sem gênero"}</Text>
+        {/* Topo: a própria capa, desfocada, vira o fundo atrás da capa nítida */}
+        <View style={estilos.topo}>
+          {capa && <Image source={{ uri: capa }} style={StyleSheet.absoluteFill} blurRadius={25} />}
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: capa ? "rgba(35,49,38,0.45)" : cores.destaque }]} />
+          {capa ? (
+            <Image source={{ uri: capa }} style={estilos.capa} />
+          ) : (
+            <View style={[estilos.capa, { alignItems: "center", justifyContent: "center" }]}>
+              <Text style={{ fontSize: 56 }}>📖</Text>
+            </View>
+          )}
         </View>
 
-        <ResenhaLivro
-          livroId={livro.id}
-          totalPaginas={livro.total_paginas}
-          aoFocarCampo={() => setTimeout(() => rolagem.current?.scrollToEnd({ animated: true }), 300)}
-        />
+        <View style={{ padding: 20 }}>
+          <Text style={estilos.titulo}>{livro.titulo}</Text>
+          <Text style={estilos.autor}>{livro.autor}</Text>
+
+          <View style={estilos.etiquetas}>
+            <Text style={estilos.etiqueta}>{livro.total_paginas} páginas</Text>
+            {livro.genero_nome && <Text style={estilos.etiqueta}>{livro.genero_nome}</Text>}
+          </View>
+
+          <ResenhaLivro
+            livroId={livro.id}
+            totalPaginas={livro.total_paginas}
+            aoFocarCampo={() => setTimeout(() => rolagem.current?.scrollToEnd({ animated: true }), 300)}
+          />
+        </View>
       </ScrollView>
     </KeyboardAvoidingView>
   );
 }
 
 const estilos = StyleSheet.create({
+  topo: {
+    overflow: "hidden", alignItems: "center", paddingVertical: 28,
+    borderBottomLeftRadius: 28, borderBottomRightRadius: 28, ...sombra,
+  },
   capa: {
-    width: 220, aspectRatio: 2 / 3, alignSelf: "center", borderRadius: 12, borderWidth: 1,
-    borderColor: cores.borda, backgroundColor: cores.botaoSuave, marginBottom: 20, ...sombra,
+    width: 200, aspectRatio: 2 / 3, borderRadius: 12, borderWidth: 1,
+    borderColor: cores.borda, backgroundColor: cores.botaoSuave, ...sombra,
   },
   titulo: { fontFamily: fontes.titulo, fontSize: 36, lineHeight: 38, color: cores.destaque, textAlign: "center" },
   autor: { fontFamily: fontes.tituloLeve, fontSize: 21, color: cores.texto, textAlign: "center", marginTop: 4 },
