@@ -19,17 +19,23 @@ import { definirAoExpirar } from "./src/api";
 import CadastroScreen from "./src/CadastroScreen";
 import CatalogoScreen from "./src/CatalogoScreen";
 import DetalheScreen from "./src/DetalheScreen";
+import EstanteScreen from "./src/EstanteScreen";
 import GenerosScreen from "./src/GenerosScreen";
+import HomeScreen from "./src/HomeScreen";
 import LivroFormScreen from "./src/LivroFormScreen";
 import LoginScreen from "./src/LoginScreen";
+import MetasScreen from "./src/MetasScreen";
 import PerfilScreen from "./src/PerfilScreen";
 import { cores, fontes } from "./src/tema";
 
-// Lista de telas e o que cada uma recebe. 
+// Lista de telas e o que cada uma recebe.
 export type RootStackParamList = {
+  Home: undefined;
   Catalogo: undefined;
   Detalhe: { id: number };
   NovoLivro: undefined;
+  Estante: undefined;
+  Metas: undefined;
   Perfil: undefined;
   Generos: undefined;
 };
@@ -68,7 +74,9 @@ export default function App() {
     setLogado(false);
   }
 
-  if (logado === null || !fonteTitulo || !fonteTexto) return <ActivityIndicator style={{ flex: 1 }} color={cores.destaque} />;
+  if (logado === null || !fonteTitulo || !fonteTexto) {
+    return <ActivityIndicator style={{ flex: 1 }} color={cores.destaque} />;
+  }
 
   if (!logado) {
     return (
@@ -104,8 +112,8 @@ export default function App() {
         }}
       >
         <Stack.Screen
-          name="Catalogo"
-          component={CatalogoScreen}
+          name="Home"
+          component={HomeScreen}
           options={({ navigation }) => ({
             title: "Diário Literário",
             headerRight: () => (
@@ -123,8 +131,11 @@ export default function App() {
             ),
           })}
         />
+        <Stack.Screen name="Catalogo" component={CatalogoScreen} options={{ title: "Catálogo" }} />
         <Stack.Screen name="Detalhe" component={DetalheScreen} options={{ title: "Livro" }} />
         <Stack.Screen name="NovoLivro" component={LivroFormScreen} options={{ title: "Novo livro" }} />
+        <Stack.Screen name="Estante" component={EstanteScreen} options={{ title: "Minha estante" }} />
+        <Stack.Screen name="Metas" component={MetasScreen} options={{ title: "Metas anuais" }} />
         <Stack.Screen name="Perfil" component={PerfilScreen} options={{ title: "Meu perfil" }} />
         <Stack.Screen name="Generos" component={GenerosScreen} options={{ title: "Gêneros" }} />
       </Stack.Navigator>
