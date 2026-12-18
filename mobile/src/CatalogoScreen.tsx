@@ -3,7 +3,7 @@ import { ActivityIndicator, FlatList, Image, Pressable, StyleSheet, Text, TextIn
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { API_URL, api } from "./api";
 import { cores, fontes, sombra } from "./tema";
-import type { Livro } from "./tipos";
+import type { Livro, Resenha } from "./tipos";
 import type { RootStackParamList } from "../App";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Catalogo">;
@@ -19,6 +19,7 @@ export default function CatalogoScreen({ navigation }: Props) {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
   const [versao, setVersao] = useState(0);
+  const [notas, setNotas] = useState<Record<number, number>>({}); // livroId -> nota que a usuária deu
 
   // Quando a tela volta a ficar visível (ex.: depois de cadastrar), recarrega a lista
   useEffect(() => navigation.addListener("focus", () => setVersao((v) => v + 1)), [navigation]);
@@ -35,6 +36,13 @@ export default function CatalogoScreen({ navigation }: Props) {
       ativo = false;
     };
   }, [busca, versao]);
+
+  // Busca as resenhas da usuária para mostrar a nota nos cartões (se falhar, só não mostra)
+  useEffect(() => {
+    api<Resenha[]>("/api/resenhas")
+      .then((lista) => setNotas(Object.fromEntries(lista.map((r) => [r.livroId, r.avaliacao]))))
+      .catch(() => setNotas({}));
+  }, [versao]);
 
   // Tudo que fica acima da lista (faixa verde + busca) rola junto com os livros
   const topo = (
@@ -70,7 +78,13 @@ export default function CatalogoScreen({ navigation }: Props) {
       columnWrapperStyle={{ gap: 14, paddingHorizontal: 16 }}
       contentContainerStyle={{ gap: 14, paddingBottom: 32 }}
       ListEmptyComponent={
-        !carregando && !erro ? <Text style={estilos.vazio}>Nenhum livro encontrado.</Text> : undefined
+        !carregando && !erro ? (
+          <View style={estilos.vazioCaixa}>
+            <Text style={{ fontSize: 44 }}>📚</Text>
+            <Text style={estilos.vazio}>Nenhum livro encontrado.</Text>
+            <Text style={estilos.vazioDica}>Tente outra busca ou cadastre o livro.</Text>
+          </View>
+        ) : undefined
       }
       renderItem={({ item }) => {
         const capa = urlDaCapa(item.capa_url);
@@ -92,6 +106,9 @@ export default function CatalogoScreen({ navigation }: Props) {
               <Text style={estilos.detalhes} numberOfLines={1}>
                 {item.total_paginas} págs{item.genero_nome ? ` · ${item.genero_nome}` : ""}
               </Text>
+              {notas[item.id] ? (
+                <Text style={estilos.nota}>{"★".repeat(notas[item.id])}<Text style={{ color: cores.borda }}>{"★".repeat(5 - notas[item.id])}</Text></Text>
+              ) : null}
             </View>
           </Pressable>
         );
@@ -117,7 +134,10 @@ const estilos = StyleSheet.create({
   },
   botaoNovoTexto: { color: cores.destaque, fontFamily: fontes.textoForte, fontSize: 15 },
   erro: { color: cores.erro, fontFamily: fontes.textoMedio, marginHorizontal: 16, marginBottom: 8 },
-  vazio: { fontFamily: fontes.texto, color: cores.texto, textAlign: "center", marginTop: 24 },
+  vazioCaixa: { alignItems: "center", marginTop: 24, gap: 4 },
+  vazio: { fontFamily: fontes.titulo, fontSize: 24, color: cores.destaque },
+  vazioDica: { fontFamily: fontes.texto, color: cores.texto },
+  nota: { color: cores.estrela, fontSize: 15, marginTop: 4 },
   cartao: {
     flex: 1, backgroundColor: cores.superficie, borderColor: cores.borda, borderWidth: 1,
     borderRadius: 14, overflow: "hidden", ...sombra,
