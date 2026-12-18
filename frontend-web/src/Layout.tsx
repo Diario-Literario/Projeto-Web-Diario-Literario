@@ -4,7 +4,7 @@ import { NavLink, Outlet } from "react-router-dom";
 export default function Layout() {
   function sair() {
     localStorage.removeItem("token");
-    window.location.href = "/";
+    window.location.href = "/login";
   }
 
   return (

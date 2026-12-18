@@ -1,0 +1,55 @@
+.auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--fundo);
+}
+/* Se o login.jpg não existir, aparece o hero.jpg */
+.auth-imagem {
+  background-image: url("/img/lateral.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.auth-painel { display: flex; align-items: center; justify-content: center; padding: 32px; }
+.auth-form { width: 100%; max-width: 380px; display: flex; flex-direction: column; }
+.auth-form h1 {
+  font-family: var(--fonte-titulo); font-size: 3rem; line-height: 1;
+  color: var(--destaque); margin: 0;
+}
+.auth-sub {
+  font-family: var(--fonte-titulo); font-style: italic; font-size: 1.3rem;
+  color: var(--texto); margin: 6px 0 28px;
+}
+.auth-form label { font-weight: 700; font-size: 0.85rem; color: var(--texto); margin-bottom: 6px; }
+.auth-form input {
+  background: var(--superficie); border: 1px solid var(--borda);
+  border-radius: var(--raio-campo); padding: 12px 14px;
+  font: inherit; color: var(--texto); margin-bottom: 16px;
+}
+.auth-botao {
+  background: var(--destaque); color: var(--texto-no-destaque);
+  border: 0; border-radius: var(--raio-botao); padding: 14px;
+  font: inherit; font-weight: 700; cursor: pointer; margin-top: 4px;
+}
+.auth-botao:disabled { opacity: 0.6; cursor: default; }
+.auth-link { text-align: center; margin-top: 18px; color: var(--destaque); font-weight: 600; }
+.auth-erro { color: var(--erro, #9b1c1c); font-weight: 600; margin: 0 0 12px; }
+.auth-aviso {
+  background: var(--botao-suave); border-radius: var(--raio-campo);
+  padding: 10px 14px; margin: 0 0 16px; color: var(--destaque); font-weight: 600;
+}
+.campo-senha { position: relative; display: flex; flex-direction: column; }
+.campo-senha input { padding-right: 90px; }
+.ver-senha {
+  position: absolute; right: 12px; top: 12px;
+  background: none; border: 0; cursor: pointer;
+  color: var(--destaque); font: inherit; font-weight: 700; font-size: 0.85rem;
+}
+
+/* Esconde o olhinho do Edge, para não aparecer dois */
+input::-ms-reveal, input::-ms-clear { display: none; }
+
+@media (max-width: 800px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth-imagem { display: none; }
+}
