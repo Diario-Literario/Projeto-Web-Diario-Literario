@@ -17,15 +17,21 @@ import {
 } from "@expo-google-fonts/nunito";
 import CatalogoScreen from "./src/CatalogoScreen";
 import DetalheScreen from "./src/DetalheScreen";
+import EstanteScreen from "./src/EstanteScreen";
+import HomeScreen from "./src/HomeScreen";
 import LivroFormScreen from "./src/LivroFormScreen";
 import LoginScreen from "./src/LoginScreen";
+import MetasScreen from "./src/MetasScreen";
 import { cores, fontes } from "./src/tema";
 
 // Lista de telas e o que cada uma recebe. Ellen e Mallu: adicionem as de vocês aqui.
 export type RootStackParamList = {
+  Home: undefined;
   Catalogo: undefined;
   Detalhe: { id: number };
   NovoLivro: undefined;
+  Estante: undefined;
+  Metas: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -47,7 +53,9 @@ export default function App() {
     setLogado(false);
   }
 
-  if (logado === null || !fonteTitulo || !fonteTexto) return <ActivityIndicator style={{ flex: 1 }} color={cores.destaque} />;
+  if (logado === null || !fonteTitulo || !fonteTexto) {
+    return <ActivityIndicator style={{ flex: 1 }} color={cores.destaque} />;
+  }
 
   if (!logado) {
     return (
@@ -70,8 +78,8 @@ export default function App() {
         }}
       >
         <Stack.Screen
-          name="Catalogo"
-          component={CatalogoScreen}
+          name="Home"
+          component={HomeScreen}
           options={{
             title: "Diário Literário",
             headerRight: () => (
@@ -81,8 +89,11 @@ export default function App() {
             ),
           }}
         />
+        <Stack.Screen name="Catalogo" component={CatalogoScreen} options={{ title: "Catálogo" }} />
         <Stack.Screen name="Detalhe" component={DetalheScreen} options={{ title: "Livro" }} />
         <Stack.Screen name="NovoLivro" component={LivroFormScreen} options={{ title: "Novo livro" }} />
+        <Stack.Screen name="Estante" component={EstanteScreen} options={{ title: "Minha estante" }} />
+        <Stack.Screen name="Metas" component={MetasScreen} options={{ title: "Metas anuais" }} />
       </Stack.Navigator>
     </NavigationContainer>
   );
