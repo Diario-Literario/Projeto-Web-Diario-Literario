@@ -6,7 +6,7 @@
 }
 /* Se o login.jpg não existir, aparece o hero.jpg */
 .auth-imagem {
-  background-image: url("/img/lateral.jpg");
+  background-image: url("/img/login.jpg");
   background-size: cover;
   background-position: center;
 }
