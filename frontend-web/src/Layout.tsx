@@ -22,6 +22,7 @@ export default function Layout() {
           <NavLink to="/estante">Minha estante</NavLink>
           <NavLink to="/metas">Metas anuais</NavLink>
           <NavLink to="/perfil">Perfil</NavLink>
+          <NavLink to="/generos">Gêneros</NavLink>
         </nav>
 
         <button className="sair" onClick={sair}>Sair</button>
