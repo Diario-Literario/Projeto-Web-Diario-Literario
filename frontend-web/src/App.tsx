@@ -9,6 +9,7 @@ import LivrosPage from "./LivrosPage";
 import LoginPage from "./LoginPage";
 import MetasPage from "./MetasPage";
 import RotaProtegida from "./RotaProtegida";
+import PerfilPage from "./PerfilPage";
 
 export default function App() {
   return (
@@ -29,6 +30,7 @@ export default function App() {
             <Route path="/livros/novo" element={<LivroFormPage />} />
             <Route path="/livros/:id" element={<LivroDetalhePage />} />
             <Route path="/livros/:id/editar" element={<LivroFormPage />} />
+            <Route path="/perfil" element={<PerfilPage />} />
           </Route>
         </Route>
       </Routes>

@@ -21,7 +21,7 @@ export default function Layout() {
           <NavLink to="/home">Início</NavLink>
           <NavLink to="/estante">Minha estante</NavLink>
           <NavLink to="/metas">Metas anuais</NavLink>
-          {/* Ellen e Mallu: adicionem aqui os links de vocês (Perfil, Estante, Metas...) */}
+          <NavLink to="/perfil">Perfil</NavLink>
         </nav>
 
         <button className="sair" onClick={sair}>Sair</button>
