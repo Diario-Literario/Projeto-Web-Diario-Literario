@@ -1,7 +1,7 @@
 # 📚 Diário Literário
 
-API REST para gerenciar hábitos de leitura: catálogo de livros, leituras com progresso, resenhas e metas anuais.
-Projeto da disciplina **Programação B** (UFS) — Parte 1 / Entrega 1.
+Aplicação completa para gerenciar hábitos de leitura: catálogo de livros, leituras com progresso, resenhas e metas anuais — composta por **API REST (Backend)**, **Frontend Web** e **aplicativo Mobile (Expo Go)**.
+Projeto da disciplina **Programação B** (UFS).
 
 **Equipe:** Maria Luíse ([@marialuisevm](https://github.com/marialuisevm)), Ellen ([@ellenkms](https://github.com/ellenkms)) e Maria Fernanda ([@mfernandasantos1307-prog](https://github.com/mfernandasantos1307-prog)).
 
@@ -21,28 +21,45 @@ Projeto da disciplina **Programação B** (UFS) — Parte 1 / Entrega 1.
 
 ## 🚀 Tecnologias
 
+### Backend (API REST)
 - Node.js + TypeScript, Express 5
 - PostgreSQL (Supabase na nuvem, ou local)
 - `pg`, `bcrypt`, `jsonwebtoken` (JWT), `multer` (upload), `cors`
 - Swagger UI (`swagger-ui-express` + `yaml`) para documentação interativa
 - `tsx` para desenvolvimento
+- Arquitetura em camadas: **routes → controller → service → repository**, com tratamento central de erros
 
-Arquitetura em camadas: **routes → controller → service → repository**, com tratamento central de erros.
+### Frontend Web
+- Interface web em `frontend-web/`, integrada à API REST
+
+### Mobile
+- **Expo / Expo Go** com TypeScript
+- `@react-native-async-storage/async-storage` para armazenamento do token JWT
+- Telas: Login/Criar conta, Início, Catálogo, Minha estante, Metas anuais, Gêneros, Perfil e Novo livro, com menu lateral em hambúrguer (`MenuModal.tsx`)
 
 ---
 
-## 🛠️ Como rodar
+## 🛠️ Como rodar localmente
 
-Pré-requisitos: [Node.js](https://nodejs.org/) 18+, npm e um banco PostgreSQL (ou um projeto no [Supabase](https://supabase.com/)).
+A execução local utiliza **três terminais abertos ao mesmo tempo**: um para o **Backend**, um para o **Frontend Web** e um para o **Mobile**.
 
-### 1. Clonar e instalar
+**Pré-requisitos:** [Node.js](https://nodejs.org/) 18+, npm, um banco PostgreSQL (ou um projeto no [Supabase](https://supabase.com/)) e o aplicativo **Expo Go** instalado no celular (para testar o app mobile).
+
+### 1. Clonar o repositório
 ```bash
-git clone https://github.com/marialuisevm/Projeto-Web-Diario-Literario.git
-cd Projeto-Web-Diario-Literario/backend
+git clone [https://github.com/marialuisevm/Projeto-Web-Diario-Literario.git](https://github.com/marialuisevm/Projeto-Web-Diario-Literario.git)
+cd Projeto-Web-Diario-Literario
+```
+
+### 2. Backend (Terminal 1)
+
+#### Instalar dependências
+```bash
+cd backend
 npm install
 ```
 
-### 2. Configurar o `.env`
+#### Configurar o `.env`
 Copie `backend/.env.exemplo` para `backend/.env` e preencha:
 
 ```env
@@ -56,20 +73,20 @@ NODE_ENV=production
 - `NODE_ENV=production`: necessário para o **Supabase** (ativa a conexão SSL). Em banco local, deixe essa linha de fora.
 - O `.env` **não** vai para o GitHub. Nunca publique senhas.
 
-### 3. Criar as tabelas
+#### Criar as tabelas
 ```bash
 npm run migrate
 ```
 Deve aparecer: `Todas as tabelas foram criadas com sucesso!`
 
-### 4. (Opcional) Dados de exemplo
+#### (Opcional) Dados de exemplo
 O arquivo `backend/seed.sql` cria gêneros, livros, usuários e leituras de exemplo.
 
 > ⚠️ **O seed APAGA todos os dados do banco antes de inserir.** Use só em banco local de testes, nunca no Supabase compartilhado sem avisar o grupo.
 
 Usuários de exemplo (senha de todos: `123456`): `mallu@email.com`, `maria@email.com`, `ellen@email.com`.
 
-### 5. Iniciar o servidor
+#### Iniciar o servidor
 ```bash
 npm run dev          # desenvolvimento (reinicia ao salvar)
 ```
@@ -79,13 +96,54 @@ npm run build
 npm start
 ```
 
-Servidor em `http://localhost:3000`. Teste: `http://localhost:3000/health`.
+Servidor em `http://localhost:3000`. Teste: `http://localhost:3000/health`. **Deixe este terminal aberto.**
+
+### 3. Frontend Web (Terminal 2)
+
+Em um segundo terminal, na raiz do projeto:
+```bash
+cd frontend-web
+npm install
+npm run dev
+```
+*(Se o comando `dev` não existir, confira o bloco `"scripts"` em `frontend-web/package.json`.)*
+
+Abra no navegador a URL exibida no terminal (geralmente `http://localhost:5173`).
+
+> Caso o frontend esteja configurado com uma URL externa da API, aponte temporariamente para `http://localhost:3000` para testar localmente (e não commite essa alteração local). **Deixe este terminal aberto.**
+
+### 4. Mobile com Expo Go (Terminal 3)
+
+Com o celular e o computador conectados na **mesma rede Wi-Fi** (ou com o computador conectado ao roteador Wi-Fi/4G do celular):
+
+1. Descubra o **Endereço IPv4** do computador:
+   - No Windows, rode `ipconfig` no terminal e copie o valor de **Endereço IPv4** em **Adaptador de Rede sem Fio Wi-Fi** (ignore adaptadores virtuais/loopback).
+2. Abra `mobile/src/api.ts` e altere `API_URL` para apontar para o seu IPv4:
+   ```ts
+   export const API_URL = "http://SEU_IPV4:3000";
+   ```
+   *(Não faça commit do seu IP pessoal.)*
+3. Em um terceiro terminal, na raiz do projeto:
+   ```bash
+   cd mobile
+   npm install
+   npx expo start
+   ```
+4. Abra o **Expo Go** no celular e escaneie o QR code exibido no terminal (se não aparecer inteiro, arraste a borda do terminal para cima).
+5. Faça login com uma conta cadastrada (ex.: `mallu@email.com` / `123456`).
+
+> Se o Wi-Fi bloquear a comunicação local entre celular e computador, encerre o Expo com `Ctrl + C` e rode `npx expo start --tunnel` — ou conecte o computador ao roteador do celular.
+>
+> Ao finalizar os testes locais, reverta a alteração temporária do IP antes de commitar:
+> ```bash
+> git checkout -- mobile/src/api.ts
+> ```
 
 ---
 
 ## 📖 Documentação da API (Swagger)
 
-Com o servidor rodando, abra **http://localhost:3000/api-docs**.
+Com o backend rodando, abra **http://localhost:3000/api-docs**.
 Para testar rotas protegidas: faça login em `POST /api/auth/login`, copie o `token`, clique em **Authorize** e cole o token.
 
 Também há uma coleção do Postman em `backend/diario_literario.postman_collection.json` (importe no Postman).
@@ -147,10 +205,16 @@ backend/
     docs/            arquivos OpenAPI (.yaml)
     users/ auth/ livros/ generos/ leituras/ resenhas/ metas/
     middlewares/     autenticação, upload, erros
+frontend-web/        interface web do Diário Literário
+mobile/
+  App.tsx            navegação e telas do app
+  src/
+    api.ts           cliente HTTP, token JWT (AsyncStorage) e API_URL
+    MenuModal.tsx    menu lateral (hambúrguer) com acesso às abas
 docs/
   uml-diario-literario.png
 ```
 
 ## 🌿 Fluxo de trabalho (Git)
 
-Cada pessoa trabalha em uma branch própria e abre Pull Request. A branch `entrega-1` reúne a Entrega 1; a `main` só recebe o projeto na entrega final.
+Cada integrante trabalha em uma branch própria por funcionalidade (ex.: `feat/mobile-menu-hamburguer`) e abre Pull Request para a branch **`dev`**, que reúne as alterações integradas. A branch **`main`** recebe a versão consolidada do projeto.
